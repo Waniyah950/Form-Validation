@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="./output.css" rel="stylesheet" />
+    <title>Form Validation</title>
+  </head>
+  <body class="bg-gray-300">
+    <main>
+      <section class="flex justify-center items-center h-screen">
+        <div class="bg-white border-2 py-6 px-20 rounded-md">
+          <h1
+            class="text-center text-2xl md:text-3xl lg:text-4xl font-bold my-4"
+          >
+            Form
+          </h1>
+          <form
+            class="flex flex-col gap-2 justify-start"
+            id="Login_Start"
+          >
+            <label class="font-bold text-lg"> Username: </label>
+            <small id="result_1"> </small>
+            <input
+              type="text"
+              placeholder="Enter Your Username"
+              id="Username"
+              class="outline-1 py-2 px-5 rounded-sm"
+            />
+
+            <label class="font-bold text-lg"> Email: </label>
+            <small id="result_2"> </small> 
+            <input
+              type="text"
+              placeholder="Enter Your Email"
+              id="Email"
+              class="outline-1 py-2 px-5 rounded-sm"
+            />
+
+            <label class="font-bold text-lg"> Password: </label>
+            <small id="result_3"> </small>  
+            <input
+              type="password"
+              placeholder="Enter Your Password"
+              id="Password"
+              class="outline-1 py-2 px-5 rounded-sm"
+            />
+
+            <label class="font-bold text-lg"> Confirm Password: </label>
+            <small id="result_4"> </small> 
+            <input
+              type="password"
+              placeholder="Confirm Your Password"
+              id="Confirm_Password"
+              class="outline-1 py-2 px-5 rounded-sm"
+            />
+
+            <input
+              type="submit"
+              value="Login"
+              id="Submit"
+              class="py-3 px-12 mx-auto rounded-sm bg-black text-white hover:bg-white hover:text-black hover:border-2"
+            />
+
+            <small id="result"> </small> 
+
+          </form>
+        </div>
+      </section>
+    </main>
+    <script>
+      document.getElementById("Login_Start").addEventListener('submit', (event) => {
+        event.preventDefault()
+        
+        
+        let username = document.getElementById("Username").value.trim();
+        let email = document.getElementById("Email").value.trim();
+        let password = document.getElementById("Password").value.trim();
+        let confirmPassword = document.getElementById("Confirm_Password").value.trim();
+        let mainRessult = document.getElementById("result");
+        let result1 = document.getElementById("result_1");
+        let result2 = document.getElementById("result_2");
+        let result3 = document.getElementById("result_3");
+        let result4 = document.getElementById("result_4");
+        
+        let obj ={
+
+            Username: username,
+            Email: email,
+            Password: password,
+            Confirm_Password: confirmPassword,
+        
+        }
+
+        localStorage.setItem('data', JSON.stringify(obj))
+        
+        
+        if (username.length < 3 ) {
+            result1.innerText = 'Should be more than 3 letters'
+            return;
+        }
+        else{
+            result1.innerText = ''
+        }
+
+        if (!email.includes('@') || !email.includes('.')) {
+            result2.innerText = 'Add @ and .com'
+            return;
+        }
+        else{
+            result2.innerText = ''
+        }
+
+        if (password.length < 7 ) {
+            result3.innerText = 'Should be more than 7 characters'
+            return;
+        }
+        else{
+            result3.innerText = ''
+        }
+
+        if (password !== confirmPassword) {
+            result4.innerText = 'Passwords do not match!'
+            return;
+        }
+        else{
+            result4.innerText = ''
+        }
+
+        mainRessult.innerText = 'Login Succesful !'
+
+    });
+    
+    </script>
+  </body>
+</html>
